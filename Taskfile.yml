@@ -1,0 +1,33 @@
+version: '3'
+
+vars:
+  APP_NAME: ruleforge
+  MAIN_PATH: ./cmd/ruleforge
+  BUILD_DIR: ./bin
+
+tasks:
+  default:
+    desc: show list of allowed command
+    cmds:
+      - task --list
+
+  run:
+    desc: run app
+    cmds: 
+      - go run {{.MAIN_PATH}} {{.CLI_ARGS}}
+
+  build:
+    desc: compile binary file to the bin dir
+    cmds: 
+      - mkdir -p {{.BUILD_DIR}}
+      - go build -o {{.BUILD_DIR}}/{{.APP_NAME}} {{.MAIN_PATH}}
+  
+  test:
+    desc: run all tests
+    cmds: 
+      - go test -v -race ./...
+
+  clean:
+    desc: remove bin dir with compiled files
+    cmds:
+      - rm -rf {{.BUILD_DIR}}
